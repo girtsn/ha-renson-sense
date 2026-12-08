@@ -5,6 +5,16 @@ Current source and published versions: [GitHub Releases](https://github.com/girt
 Local API integration for Renson Sense and Waves devices. No Renson cloud account
 is needed. Supports multiple device IPs / config entries with distinct names.
 
+## License and origin
+
+Licensed under [Apache-2.0](LICENSE.md); see [NOTICE](NOTICE) and the
+[source-provenance record](docs/licensing.md). This integration was developed
+against the devices' local HTTP interfaces; the maintainer reports that Renson
+support pointed to those interfaces. Shared calendar and chart helpers come from
+the maintainer's own Home Assistant ecosystem work. Related community solutions
+are documented in the provenance record. This is a community integration and
+does not imply Renson endorsement or support for every firmware endpoint.
+
 ## 0.3.4: Shared TadoX-style period selector, metric graphs, and reliable frontend loading
 
 The integration-managed **Renson Ventilation** sidebar now presents a shared
