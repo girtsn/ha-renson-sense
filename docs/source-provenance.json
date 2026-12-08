@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-08",
+  "repository": "girtsn/ha-renson-sense",
+  "reviewed_commit": "5aefda017501db908e409cca39a26fc3b17cbe97",
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "path": "LICENSE.md",
+    "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "notice": "NOTICE"
+  },
+  "origin": {
+    "initial_commit": "1b58089e16cb4cac6c1b0ef5dbfd014965318a96",
+    "initial_commit_date": "2025-11-23",
+    "initial_tree": "b73d0d49f63041a2775c211e3ad1db7e83809118",
+    "maintainer_report": "Renson support pointed directly to the local HTTP interfaces; the integration was developed against them.",
+    "report_received_on": "2026-12-08",
+    "scope": "Account of interface discovery, not vendor source-code permission, endpoint support or endorsement.",
+    "reviewed_default_history": "27 commits, all attributed to girtsn",
+    "vendored_vendor_sdk_found": false,
+    "source_files": [
+      {
+        "path": "custom_components/renson_sense/api.py",
+        "git_blob_sha": "ba7b855c9f099e10ad573f4419d140efaaf5f3cb"
+      },
+      {
+        "path": "custom_components/renson_sense/sensor.py",
+        "git_blob_sha": "de33c81891beb4bc35c14a92c1f606328b774fb4"
+      },
+      {
+        "path": "custom_components/renson_sense/www/chart-hover-tooltip.js",
+        "git_blob_sha": "7b34e6d9789a9e7406995623d1f7502177101393"
+      },
+      {
+        "path": "custom_components/renson_sense/www/renson-ventilation-date-range-picker.js",
+        "git_blob_sha": "7d7174183040d336e034bfedde504c58dd9892e9"
+      },
+      {
+        "path": "custom_components/renson_sense/www/renson-ventilation-loader.js",
+        "git_blob_sha": "35156f2453800e2455f0e9a3a29fa6e09c8f5b85"
+      },
+      {
+        "path": "custom_components/renson_sense/www/renson-ventilation-panel.js",
+        "git_blob_sha": "972c2dc27088f83d65a0f420a6c540b74f873b2b"
+      },
+      {
+        "path": "custom_components/renson_sense/brand/icon.svg",
+        "git_blob_sha": "3e175110a87a32ec4b4a9bcd59d77339ff134a9a"
+      }
+    ]
+  },
+  "shared_frontend": {
+    "comparison_repository": "girtsn/tado-x",
+    "comparison_commit": "e31a9aa9ccc913b41ca633ebe299a059829471e5",
+    "tooltip": {
+      "renson_path": "custom_components/renson_sense/www/chart-hover-tooltip.js",
+      "tado_path": "custom_components/tado/www/x-chart-hover-tooltip.js",
+      "comparison": "exact_git_blob",
+      "git_blob_sha": "7b34e6d9789a9e7406995623d1f7502177101393",
+      "tado_default_history_introduction": "fc689d30e1bd62cf0c10633654e2b4a3850f1470"
+    },
+    "date_picker": {
+      "renson_path": "custom_components/renson_sense/www/renson-ventilation-date-range-picker.js",
+      "renson_blob_sha": "7d7174183040d336e034bfedde504c58dd9892e9",
+      "tado_path": "custom_components/tado/www/tado-x-date-range-picker.js",
+      "tado_blob_sha": "9e50b149fa2d0558ce6c8db93d14895ab696f723",
+      "comparison": "Calendar body matches exactly after prefix/class normalization; integration registration footers differ.",
+      "normalization": {
+        "function_prefixes": {
+          "renson": "rv",
+          "tado": "xh",
+          "rule": "Replace word-boundary prefix only when followed by an uppercase letter."
+        },
+        "class_names": {
+          "renson": "RensonVentilationDateRangePicker",
+          "tado": "TadoXDateRangePicker"
+        },
+        "excluded_registration_footer_starts": {
+          "renson": "// One picker definition per integration release:",
+          "tado": "// Managed dashboard uses release-scoped component tags;"
+        }
+      },
+      "tado_default_history_introduction": "4ce23441f447c718105fb666266ed37c84673578",
+      "renson_default_history_shared_picker_commit": "3a54b7cb64c576222d7e63d423f536117ef2b115"
+    },
+    "rights_scope": "Maintainer's shared frontend additions. Does not license the separate inherited Tado/Tylo backends."
+  },
+  "related_work": [
+    {
+      "url": "https://community.home-assistant.io/t/renson-sense/688005/17",
+      "published_on": "2025-01-06",
+      "description": "Earlier community REST YAML for the same sensor endpoint; not bundled in this repository."
+    },
+    {
+      "repository": "Pieter-Geerts/rensonwaves",
+      "reviewed_commit": "6e809f1a58883c5d1e5f2f029dcd540b3e602385",
+      "initial_commit": "e4ebba057a4f16997d562984691b454882b6159d",
+      "initial_commit_date": "2026-02-09",
+      "declared_license": "MIT",
+      "domain": "renson_waves",
+      "exact_blob_comparison": {
+        "extensions": [
+          ".py",
+          ".js",
+          ".json",
+          ".yaml",
+          ".md"
+        ],
+        "initial_trees_matching_blobs": 0,
+        "current_trees_matching_blobs": 0
+      },
+      "python_line_comparison": {
+        "method": "difflib.SequenceMatcher(None, left.splitlines(), right.splitlines(), autojunk=False), all current custom_components Python-file pairs",
+        "minimum_block_lines": 6,
+        "qualifying_blocks": 0
+      },
+      "conclusion": "Overlapping endpoints/features, different implementation. No source imported during this review; comparison does not establish either project's entire ancestry."
+    },
+    {
+      "url": "https://www.home-assistant.io/integrations/renson/",
+      "description": "Official built-in integration documents Endura Delta support, distinct from Sense/Waves."
+    }
+  ],
+  "excluded_unmerged_work": {
+    "pull_request": "https://github.com/girtsn/ha-renson-sense/pull/12",
+    "head_sha": "d55a8053450e9550d3944fd0b07dd4eb3d1b52fa",
+    "reason": "Not part of reviewed default tree; establish contribution rights before any future merge."
+  },
+  "preservation": {
+    "installable_path": "custom_components/renson_sense",
+    "installable_tree_sha": "484b04173eb4990025609242d7d951006b578541",
+    "hacs_json_blob_sha": "9c60f6e697245c76730c9f9cfecfe007a515349c",
+    "application_version": "0.3.10",
+    "published_tag": "v0.3.10",
+    "published_commit": "2b8a3aad8ca28c67f843db75597fd8fe140e672b",
+    "existing_tag_or_archive_changed": false,
+    "runtime_or_hacs_changed": false,
+    "installation_or_live_verification_performed": false
+  },
+  "limitations": [
+    "Repository history/source comparison is not proof of every line's authorship.",
+    "Maintainer report of vendor interface guidance is not a vendor source-code licence.",
+    "Separate dependencies, firmware and third-party works retain their own licences.",
+    "Existing release archives are immutable and do not receive the new root licence/notice files."
+  ]
+}

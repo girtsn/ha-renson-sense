@@ -1,0 +1,17 @@
+Renson Sense / Waves Home Assistant integration
+Copyright 2025-2026 Girts Niedra and contributors
+
+This project is distributed under the Apache License, Version 2.0.
+
+The calendar date-range picker and Recorder chart tooltip share code maintained
+by Girts Niedra in the girtsn/tado-x and girtsn/home-assistant-tylo-sauna
+repositories. The scoped origins and modifications are recorded in
+docs/licensing.md and docs/source-provenance.json. The shared frontend code is
+covered by this project's Apache-2.0 grant; this notice does not grant rights to
+the separate Tylö integration's inherited backend.
+
+Home Assistant and aiohttp are separately maintained runtime dependencies;
+their own licences continue to apply. This repository does not include Renson
+firmware, a Renson SDK or the community REST YAML examples discussed in the
+provenance record. Renson, Sense and Waves are product names used to identify
+supported devices; this project is not endorsed by Renson.
