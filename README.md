@@ -1,5 +1,7 @@
 # Renson Sense / Waves — Home Assistant custom integration
 
+Current source and published versions: [GitHub Releases](https://github.com/girtsn/ha-renson-sense/releases). Earlier version headings below are historical. See [development and release governance](docs/development.md); a merge/publication does not establish installation or live verification.
+
 Local API integration for Renson Sense and Waves devices. No Renson cloud account
 is needed. Supports multiple device IPs / config entries with distinct names.
 
