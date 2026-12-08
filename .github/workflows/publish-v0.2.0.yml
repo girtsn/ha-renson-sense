@@ -1,48 +1,48 @@
 name: Publish Renson Sense releases
 on:
   workflow_run:
-    workflows: ["Validate integration"]
+    workflows: ['Validate integration']
     types: [completed]
     branches: [master]
-
 permissions:
-  contents: write
-
+  contents: read
+concurrency:
+  group: validated-integration-publication
+  cancel-in-progress: false
 jobs:
   publish:
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'master' }}
+    if: >-
+      ${{ github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event == 'push' &&
+          github.event.workflow_run.head_branch == 'master' &&
+          github.event.workflow_run.head_repository.full_name == github.repository }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
-      - name: Check out validated commit
+      - name: Check out exact validated source
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
-
-      - name: Publish version from manifest if not already released
+      - name: Verify release safeguard regressions
+        run: python3 -m unittest discover -s .github -p test_release_guard.py -v
+      - name: Qualify exact current source and immutable version
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VALIDATED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: python3 .github/release_guard.py
+      - name: Publish new qualified GitHub Release
+        if: steps.guard.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          VALIDATED_SHA: ${{ github.event.workflow_run.head_sha }}
+          RELEASE_TAG: ${{ steps.guard.outputs.tag }}
+          VALIDATED_SHA: ${{ steps.guard.outputs.sha }}
+          RELEASE_NOTES: ${{ steps.guard.outputs.notes }}
         run: |
           set -euo pipefail
-          VERSION=$(python -c "import json; print(json.load(open('custom_components/renson_sense/manifest.json'))['version'])")
-          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Unrecognized release version: $VERSION" >&2
-            exit 1
-          fi
-          if gh release view "v$VERSION" >/dev/null 2>&1; then
-            echo "Release v$VERSION already exists."
-            exit 0
-          fi
-          if [[ -f "RELEASE_NOTES_$VERSION.md" ]]; then
-            gh release create "v$VERSION" \
-              --title "Renson Sense / Waves v$VERSION" \
-              --notes-file "RELEASE_NOTES_$VERSION.md" \
-              --target "$VALIDATED_SHA"
-          else
-            gh release create "v$VERSION" \
-              --title "Renson Sense / Waves v$VERSION" \
-              --generate-notes \
-              --target "$VALIDATED_SHA"
-          fi
+          gh release create "$RELEASE_TAG" --target "$VALIDATED_SHA" --title "renson_sense $RELEASE_TAG" --notes-file "$RELEASE_NOTES"
+          gh release view "$RELEASE_TAG" --json url,tagName,isDraft,isPrerelease
