@@ -52,6 +52,18 @@ class TestDeviceInfo(unittest.TestCase):
         self.assertEqual(info["model"], "WAVES")
         self.assertEqual(info["sw_version"], "2.9.3")
 
+    def test_device_info_requires_constructor_fields(self):
+        entry = types.SimpleNamespace(
+            entry_id="test", title="Bathroom", data={"host": "192.0.2.1"}
+        )
+        with patch.object(device, "DeviceInfo", types.SimpleNamespace):
+            info = device.renson_device_info(entry, model="WAVES", sw_version="2.9.3")
+            self.assertEqual(info.model, "WAVES")
+            self.assertEqual(info.sw_version, "2.9.3")
+            info = device.renson_device_info(entry, sw_version="")
+            self.assertFalse(hasattr(info, "model"))
+            self.assertFalse(hasattr(info, "sw_version"))
+
     def test_independent_host_for_second_entry(self):
         entry = types.SimpleNamespace(
             entry_id="entry_b",
