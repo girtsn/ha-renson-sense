@@ -15,14 +15,15 @@ def renson_device_info(
     sw_version: str | None = None,
 ) -> DeviceInfo:
     """Expose the configured host through Home Assistant's device Visit link."""
-    info = DeviceInfo(
+    metadata = {}
+    if model:
+        metadata["model"] = model
+    if sw_version:
+        metadata["sw_version"] = sw_version
+    return DeviceInfo(
         identifiers={(DOMAIN, entry.entry_id)},
         name=entry.title,
         manufacturer="Renson",
         configuration_url=f"http://{entry.data[CONF_HOST].strip()}/",
+        **metadata,
     )
-    if model:
-        info["model"] = model
-    if sw_version:
-        info["sw_version"] = sw_version
-    return info
