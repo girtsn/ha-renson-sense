@@ -44,10 +44,10 @@ class TestDeviceInfo(unittest.TestCase):
         entry = types.SimpleNamespace(
             entry_id="entry_a",
             title="Bathroom",
-            data={"host": "192.168.2.60"},
+            data={"host": "198.51.100.60"},
         )
         info = device.renson_device_info(entry, model="WAVES", sw_version="2.9.3")
-        self.assertEqual(info["configuration_url"], "http://192.168.2.60/")
+        self.assertEqual(info["configuration_url"], "http://198.51.100.60/")
         self.assertEqual(info["identifiers"], {("renson_sense", "entry_a")})
         self.assertEqual(info["model"], "WAVES")
         self.assertEqual(info["sw_version"], "2.9.3")
@@ -68,10 +68,10 @@ class TestDeviceInfo(unittest.TestCase):
         entry = types.SimpleNamespace(
             entry_id="entry_b",
             title="Other bathroom",
-            data={"host": "192.168.2.61"},
+            data={"host": "198.51.100.61"},
         )
         info = device.renson_device_info(entry)
-        self.assertEqual(info["configuration_url"], "http://192.168.2.61/")
+        self.assertEqual(info["configuration_url"], "http://198.51.100.61/")
 
 
 if __name__ == "__main__":

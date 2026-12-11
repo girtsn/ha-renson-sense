@@ -41,7 +41,7 @@ async function main(){
 
   const panel=new Panel();
   const device={key:"device_a",name:"Test Waves",
-    registry:{configuration_url:"http://192.168.2.60/"},
+    registry:{configuration_url:"http://198.51.100.60/"},
     entities:{ventilation_boost:"fan.boost",silent_mode_switch:"switch.silent",
       boost_active:"binary_sensor.boost",airflow:"sensor.airflow"}};
   panel._devices=[device];
@@ -67,13 +67,13 @@ async function main(){
     },
   };
   // IP fallback still uses configured address, not reported Wi-Fi IP.
-  assert.equal(panel._configuredHost(device),"192.168.2.60");
+  assert.equal(panel._configuredHost(device),"198.51.100.60");
   device.entities.configured_host="sensor.configured_host";
   panel._hass.states["sensor.configured_host"]={state:"unavailable",attributes:{}};
-  assert.equal(panel._configuredHost(device),"192.168.2.60");
-  panel._hass.states["sensor.configured_host"].state="192.168.2.72";
-  assert.equal(panel._configuredHost(device),"192.168.2.72");
-  assert.equal(panel._addressLink("192.168.2.72").href,"http://192.168.2.72/");
+  assert.equal(panel._configuredHost(device),"198.51.100.60");
+  panel._hass.states["sensor.configured_host"].state="198.51.100.72";
+  assert.equal(panel._configuredHost(device),"198.51.100.72");
+  assert.equal(panel._addressLink("198.51.100.72").href,"http://198.51.100.72/");
   assert.equal(panel._addressLink("javascript:alert(1)"),null);
   panel._hass.states["sensor.configured_host"].state="unavailable";
 
