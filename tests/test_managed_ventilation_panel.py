@@ -36,8 +36,8 @@ class TestRensonPanel(unittest.TestCase):
         self.assertIn('config/device_registry/list', panel)
         self.assertIn('config/entity_registry/list', panel)
         self.assertIn('entity.platform==="renson_sense"', panel)
-        self.assertNotIn("192.168.2.60", panel)
-        self.assertNotIn("192.168.2.61", panel)
+        self.assertNotIn("198.51.100.60", panel)
+        self.assertNotIn("198.51.100.61", panel)
 
     def test_one_date_selector_and_eight_statistic_charts(self):
         panel = (ROOT / "www" / "renson-ventilation-panel.js").read_text()
